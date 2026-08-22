@@ -1,0 +1,36 @@
+
+<html>
+    <body>
+        
+        <div>
+            <h1>Foods</h1>
+        </div>
+        <div>
+            <ul>
+                <% food.map((e,i)=> { %>
+                    <li>
+                        <%= e.name %>
+                        <img 
+                        src= <%= e.image %>
+                        >
+
+                        <form action="/example/food/<%=i%>?_method=DELETE" method="post">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </li>
+               <% }) %>
+            </ul>
+        </div>
+        <div>
+            <form action="/example/add" method="post" enctype="multipart/form-data">
+                <input type="text" name="name">
+                <br>
+                <br>
+                <input type="file" name="image">
+                <br>
+                <br>
+                <button>+Add</button>
+            </form>
+        </div>
+    </body>
+</html>
